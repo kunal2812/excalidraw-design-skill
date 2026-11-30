@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excalidraw Design Skill"
+  short_description: "Editable hand-drawn engineering diagrams"
+  default_prompt: "Use $excalidraw-design-skill to turn this technical design into an editable Excalidraw diagram."

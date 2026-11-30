@@ -1,0 +1,36 @@
+name: Validate skill package
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out the triggering commit
+        shell: pwsh
+        env:
+          CHECKOUT_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if ($env:GITHUB_SHA -notmatch '^[0-9a-f]{40}$') { throw 'Expected a commit SHA' }
+          git init -q
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $repository = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git"
+          $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("x-access-token:$env:CHECKOUT_TOKEN"))
+          $env:CHECKOUT_AUTH = "Authorization: Basic $encoded"
+          try {
+            git -c credential.helper= -c http.followRedirects=false --config-env=http.extraHeader=CHECKOUT_AUTH fetch --depth=1 --no-tags $repository $env:GITHUB_SHA
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Remove-Item Env:CHECKOUT_AUTH
+          }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Checked-out commit differs from the workflow event' }
+      - run: python scripts/package_skill.py
