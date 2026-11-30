@@ -78,7 +78,7 @@ To switch between examples, copy prompts, and open scene files in one view, open
 
 ## Install
 
-1. Extract the ZIP or copy the full `excalidraw-design-skill` folder from `.agents/skills/` in the checkout.
+1. Download `excalidraw-design-skill.zip` from the GitHub Releases tab and extract it, or copy the full `excalidraw-design-skill` folder from `.agents/skills/` in the checkout.
 2. Place it in the project directory for your client. Codex, for example, discovers `.agents/skills/excalidraw-design-skill/SKILL.md`.
 3. Start a new agent session and paste one of the example prompts above. Open the generated `.excalidraw` file to check that the labels and connectors are editable.
 
@@ -119,3 +119,7 @@ To update a folder-based install, remove the previous skill folder, install the 
 Run `python scripts/package_skill.py` from the checkout with Python 3.12. The builder uses only the Python standard library. It validates the manifest, linked resources, and editable starter scenes, then writes `excalidraw-design-skill.zip` and its SHA-256 file to `dist/`.
 
 Use the [evaluation protocol](docs/evaluation.md) to distinguish a file validation, editor round-trip, and visual check. File issues with your client and version, operating system, ZIP checksum, and a synthetic prompt that reproduces the problem. Share scene files only when they contain material you can disclose.
+
+## License
+
+[MIT](LICENSE)

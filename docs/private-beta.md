@@ -36,4 +36,4 @@ Use a pseudonymous tester ID. Save shareable diagrams or screenshots separately 
 
 Mark an outcome `Pass` when the tester independently installs and invokes the approved build, opens a native file with all three relationships, and verifies the saved edit after reopening. Record other outcomes as `Assisted`, `Blocked`, or `Pending`.
 
-The beta passes when five runs are recorded and at least four are `Pass`. Before launch, resolve reproducible blockers in installation, scene integrity, source fidelity, or legibility. Report the count out of five, the ZIP SHA-256, the median time to first open among passing runs, the blockers, and how many testers used it again out of those who responded at seven days.
+The beta passes when five runs are recorded and at least four are `Pass`. Prioritize fixes for reproducible blockers in installation, scene integrity, source fidelity, or legibility. Report the count out of five, the ZIP SHA-256, the median time to first open among passing runs, the blockers, and how many testers used it again out of those who responded at seven days.

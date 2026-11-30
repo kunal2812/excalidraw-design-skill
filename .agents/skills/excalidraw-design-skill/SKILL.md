@@ -1,6 +1,7 @@
 ---
 name: excalidraw-design-skill
 description: Create or revise editable Excalidraw diagrams for technical design documents and TRDs. Use for hand-drawn architecture, sequence, decision-flow, state-machine, or entity-relationship diagrams from source material or an existing .excalidraw scene. Save the native scene and export a white 2x PNG when a compatible renderer is available.
+license: MIT
 ---
 
 # Excalidraw Design Skill
