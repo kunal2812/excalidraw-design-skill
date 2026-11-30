@@ -1,18 +1,82 @@
 # Excalidraw Design Skill
 
-Create and revise editable Excalidraw diagrams for engineering specs and technical design documents. The skill covers architecture, sequence, decision flow, state machine, and entity relationship diagrams.
+Turn engineering notes into editable Excalidraw diagrams. Use the skill to create a new diagram or revise an existing one while preserving its technical meaning.
 
-The installed folder contains all instructions, references, and native starters needed to create or edit `.excalidraw` files. The skill needs no third-party downloads, scripts, or other skills. Use an already available local Excalidraw editor or renderer for optional PNG previews.
+[See live examples](#live-examples) · [Install the skill](#install) · [Build the ZIP](#build-and-report-issues)
 
-| Demo | Editable scene | 2× PNG |
+![Architecture diagram of a glossary maintainer starting a snapshot build, a builder writing to the snapshot store, and a reader outside the publishing workspace reading the result](examples/architecture-starter.png)
+
+[Open the editable architecture file](.agents/skills/excalidraw-design-skill/assets/architecture-starter.excalidraw)
+
+## Live examples
+
+Expand an example for the prompt and its rendered result. Open the editable scene in a local Excalidraw editor to change labels, nodes, and connections.
+
+To switch between examples, copy prompts, and open scene files in one view, open [`examples/index.html`](examples/index.html) in a browser from a cloned or downloaded checkout. The gallery runs offline.
+
+| Example | What it shows | Editable scene |
 | --- | --- | --- |
-| Architecture | [Scene](.agents/skills/excalidraw-design-skill/assets/architecture-starter.excalidraw) | [Preview](examples/architecture-starter.png) |
-| Sequence | [Scene](.agents/skills/excalidraw-design-skill/assets/sequence-starter.excalidraw) | [Preview](examples/sequence-starter.png) |
-| Decision flow | [Scene](examples/decision-demo.excalidraw) | [Preview](examples/decision-demo.png) |
+| Architecture | The publishing boundary around a glossary snapshot pipeline | [`.excalidraw`](.agents/skills/excalidraw-design-skill/assets/architecture-starter.excalidraw) |
+| Sequence | A planner looks up available rooms for a time window | [`.excalidraw`](.agents/skills/excalidraw-design-skill/assets/sequence-starter.excalidraw) |
+| Decision flow | A collection rename either saves or returns a name conflict | [`.excalidraw`](examples/decision-demo.excalidraw) |
+| State machine | A print job retries, succeeds, or fails | [`.excalidraw`](examples/state-machine.excalidraw) |
+| ERD | A meal belongs to one plan, and a plan has one or more meals | [`.excalidraw`](examples/erd.excalidraw) |
+
+<details>
+<summary>Architecture · Glossary snapshot build</summary>
+
+> Use `excalidraw-design-skill` to draw an editable architecture diagram. The Glossary maintainer starts a build. The Snapshot builder writes the snapshot to the Snapshot store. The Lookup reader reads the snapshot. Put the maintainer, builder, and store inside the Publishing workspace and the reader outside it.
+
+[View the full PNG](examples/architecture-starter.png)
+
+</details>
+
+<details>
+<summary>Sequence · Room availability lookup</summary>
+
+> Use `excalidraw-design-skill` to draw an editable sequence diagram. The Planner asks the Room index to find rooms for a time window. The Room index gets opening hours from the Hours catalog. The catalog returns the hours, and the index replies to the Planner with available rooms.
+
+![Room availability sequence with the Planner, Room index, and Hours catalog showing the request and reply order](examples/sequence-starter.png)
+
+</details>
+
+<details>
+<summary>Decision flow · Rename a collection</summary>
+
+> Use `excalidraw-design-skill` to draw an editable decision flow. When a rename is requested, check whether the proposed name is already in use in the workspace. Return a name conflict if it is, or save the new name if it is free.
+
+![Rename decision flow with a yes branch that returns a name conflict and a no branch that saves the new name](examples/decision-demo.png)
+
+</details>
+
+<details>
+<summary>State machine · Print job lifecycle</summary>
+
+> Use `excalidraw-design-skill` to draw an editable print-job state machine. Start in Queued, move to Running when a worker claims the job, return to Queued on retryable errors, and end in Succeeded when printing finishes or Failed on a non-retryable error.
+
+![Print job states with a retry path from Running to Queued and separate transitions to Succeeded and Failed](examples/state-machine.png)
+
+</details>
+
+<details>
+<summary>ERD · Meal plans</summary>
+
+> Use `excalidraw-design-skill` to draw an editable ERD for Plans and Meals. `Plans.id` and `Meals.id` are UUID primary keys. `Meals.plan_id` is the UUID foreign key to `Plans.id`. Each Meal has one Plan, and a Plan has one or more Meals.
+
+![ERD of Plans and Meals showing their UUID primary keys, the Meals.plan_id foreign key, and one-to-many cardinality](examples/erd.png)
+
+</details>
 
 ## Install
 
-Extract the ZIP or copy the full `excalidraw-design-skill` folder from `.agents/skills/` in the source checkout. Place it under the project destination in the table. For example, Codex should find `.agents/skills/excalidraw-design-skill/SKILL.md` in the project. Keep one copy per project. For clients that accept a ZIP upload, use the original ZIP.
+1. Extract the ZIP or copy the full `excalidraw-design-skill` folder from `.agents/skills/` in the checkout.
+2. Place it in the project directory for your client. Codex, for example, discovers `.agents/skills/excalidraw-design-skill/SKILL.md`.
+3. Start a new agent session and paste one of the example prompts above. Open the generated `.excalidraw` file to check that the labels and connectors are editable.
+
+The skill folder includes the instructions, references, and native starters. Use an available local Excalidraw editor or renderer for optional PNG output.
+
+<details>
+<summary>Install paths and invocation by client</summary>
 
 | Client | Project destination or upload | Check discovery |
 | --- | --- | --- |
@@ -29,18 +93,14 @@ Extract the ZIP or copy the full `excalidraw-design-skill` folder from `.agents/
 | Cline | `.cline/skills/` | Check the Skills tab or use `/excalidraw-design-skill` |
 | Kiro | `.kiro/skills/` | Check **Agent Steering & Skills** or use `/excalidraw-design-skill` |
 
+</details>
+
 For another Agent Skills client, use its skill directory or archive upload. Keep `SKILL.md`, `assets/`, and `references/` together.
 
 To update a folder-based install, remove the previous skill folder, install the full new folder, and start a fresh agent session. To uninstall, remove the installed folder. For Claude's ZIP install, remove the upload in **Customize → Skills** and add the new ZIP when updating.
-
-## Try it
-
-> Use the `excalidraw-design-skill` skill to draw an editable sequence diagram. The client sends `POST /orders` and the Order API checks for a duplicate `requestId`. The database returns an existing order or stores a new one, then the API replies to the client. Keep the duplicate and new-order paths separate. Save the `.excalidraw` file and export a white-background PNG preview if a renderer is available.
-
-Check that the output exists with the `.excalidraw` extension. Open it as text to confirm `"type": "excalidraw"` and an `elements` array containing the requested nodes and relationships. Record editor and visual checks separately using the [evaluation protocol](docs/evaluation.md).
 
 ## Build and report issues
 
 Run `python scripts/package_skill.py` from the checkout with Python 3.12. The builder uses only the Python standard library. It validates the manifest, linked resources, and editable starter scenes, then writes `excalidraw-design-skill.zip` and its SHA-256 file to `dist/`.
 
-Use the repository's Issues tab to report a failure. Include the client and version, operating system, skill ZIP checksum, and a synthetic prompt that reproduces the issue. Share scene files only when they contain material you can disclose.
+Use the [evaluation protocol](docs/evaluation.md) to distinguish a file validation, editor round-trip, and visual check. File issues with your client and version, operating system, ZIP checksum, and a synthetic prompt that reproduces the problem. Share scene files only when they contain material you can disclose.

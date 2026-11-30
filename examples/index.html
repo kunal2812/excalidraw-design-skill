@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagram examples · Excalidraw Design Skill</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.55 system-ui, sans-serif;
+      color: #1d2824;
+      background: #f6f5ef;
+      --accent: #245646;
+      --rule: #dcded4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 60px) 0;
+    }
+
+    header { border-bottom: 1px solid var(--rule); padding-bottom: 24px; }
+    header p, figcaption p, aside p { margin: 0; }
+    header p { color: var(--accent); font-weight: 650; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.1; }
+    h1 { margin: 8px 0 0; font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 500; }
+    h2 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 500; }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      align-items: start;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    figure {
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    img { width: 100%; height: auto; display: block; }
+    figcaption { padding: 20px; border-top: 1px solid var(--rule); }
+    figcaption p, .hint { color: #4e5a52; }
+    aside { display: grid; gap: 12px; align-content: start; }
+    label { display: block; font-weight: 650; }
+
+    select, textarea {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #a7b1a8;
+      border-radius: 6px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      padding: 9px 12px;
+    }
+
+    textarea { min-height: 200px; resize: vertical; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button, .scene-link {
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: transparent;
+      color: var(--accent);
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .scene-link { color: #fff; background: var(--accent); }
+    button:hover { background: #e5eee8; }
+    .scene-link:hover { background: #163d31; }
+    :focus-visible { outline: 3px solid #3d7c6a; outline-offset: 3px; }
+    [role="status"] { min-height: 1.55em; font-size: .9rem; }
+
+    @media (max-width: 780px) {
+      main { grid-template-columns: minmax(0, 1fr); }
+      textarea { min-height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Excalidraw Design Skill</p>
+    <h1>Diagram examples</h1>
+  </header>
+
+  <main>
+    <figure>
+      <img id="preview" src="architecture-starter.png" alt="The glossary maintainer starts the snapshot build. The builder writes to the snapshot store, which the external lookup reader reads.">
+      <figcaption>
+        <h2 id="scene-title">Glossary snapshot build</h2>
+        <p id="scene-caption">The publishing workspace builds a read-only glossary snapshot for an external reader.</p>
+      </figcaption>
+    </figure>
+
+    <aside>
+      <div>
+        <label for="example">Diagram type</label>
+        <select id="example">
+          <option value="architecture">Architecture</option>
+          <option value="sequence">Sequence</option>
+          <option value="decision">Decision flow</option>
+          <option value="state">State machine</option>
+          <option value="erd">Entity relationship</option>
+        </select>
+      </div>
+      <div>
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" readonly spellcheck="false">Use excalidraw-design-skill to draw an editable architecture diagram for a glossary snapshot build. Inside the Publishing workspace, the Glossary maintainer asks the Snapshot builder to start a build. The builder writes the snapshot to the Snapshot store. Outside the workspace, the Lookup reader reads that snapshot.</textarea>
+      </div>
+      <div class="actions">
+        <a class="scene-link" id="scene-link" href="../.agents/skills/excalidraw-design-skill/assets/architecture-starter.excalidraw" target="_blank" rel="noopener">Open editable scene</a>
+        <button type="button" id="copy">Copy prompt</button>
+      </div>
+      <p class="hint">Use your browser’s Save As to save a copy, or open the local <code>.excalidraw</code> file directly in your editor.</p>
+      <p id="status" role="status"></p>
+    </aside>
+  </main>
+
+  <script>
+    const starters = '../.agents/skills/excalidraw-design-skill/assets/';
+    const examples = {
+      architecture: {
+        title: 'Glossary snapshot build',
+        caption: 'The publishing workspace builds a read-only glossary snapshot for an external reader.',
+        alt: 'The glossary maintainer starts the snapshot build. The builder writes to the snapshot store, which the external lookup reader reads.',
+        prompt: 'Use excalidraw-design-skill to draw an editable architecture diagram for a glossary snapshot build. Inside the Publishing workspace, the Glossary maintainer asks the Snapshot builder to start a build. The builder writes the snapshot to the Snapshot store. Outside the workspace, the Lookup reader reads that snapshot.',
+        preview: 'architecture-starter.png',
+        scene: starters + 'architecture-starter.excalidraw',
+      },
+      sequence: {
+        title: 'Room availability lookup',
+        caption: 'A planner receives the rooms available in one time window after the opening-hours lookup.',
+        alt: 'The planner sends a time window to the room index. The index reads opening hours from the hours catalog and replies with available rooms.',
+        prompt: 'Use excalidraw-design-skill to draw an editable sequence diagram for a successful room availability lookup. The Planner asks the Room index to find rooms for a time window. The Room index requests opening hours from the Hours catalog, then replies to the Planner with the available rooms.',
+        preview: 'sequence-starter.png',
+        scene: starters + 'sequence-starter.excalidraw',
+      },
+      decision: {
+        title: 'Rename a collection',
+        caption: 'The rename succeeds when the proposed name is available within the workspace.',
+        alt: 'A rename request checks whether the proposed name is already in use. Yes returns a name conflict. No saves the new name.',
+        prompt: 'Use excalidraw-design-skill to draw an editable decision flow for renaming a collection. Check whether the proposed name is already in use within the workspace. If it is, return a name conflict. Otherwise, save the new name.',
+        preview: 'decision-demo.png',
+        scene: 'decision-demo.excalidraw',
+      },
+      state: {
+        title: 'Print-job state machine',
+        caption: 'A retryable error returns the job to Queued. Succeeded and Failed are terminal states.',
+        alt: 'A print job starts Queued, moves to Running when claimed, returns to Queued on retryable error, and terminates as Succeeded or Failed.',
+        prompt: 'Use excalidraw-design-skill to draw an editable print-job state machine. Start in Queued, move to Running when a worker claims the job, return to Queued on retryable errors, and end in Succeeded when printing finishes or Failed on a non-retryable error.',
+        preview: 'state-machine.png',
+        scene: 'state-machine.excalidraw',
+      },
+      erd: {
+        title: 'Meal planning',
+        caption: 'Each meal belongs to one plan, and each plan has one or more meals.',
+        alt: 'Plans and Meals use UUID primary keys. Meals.plan_id references Plans.id, with one plan per meal and one or more meals per plan.',
+        prompt: 'Use excalidraw-design-skill to draw an editable ERD for Plans and Meals. Plans.id and Meals.id are UUID primary keys. Meals.plan_id is the UUID foreign key to Plans.id. Each Meal has one Plan, and a Plan has one or more Meals.',
+        preview: 'erd.png',
+        scene: 'erd.excalidraw',
+      },
+    };
+
+    const choice = document.getElementById('example');
+    const preview = document.getElementById('preview');
+    const title = document.getElementById('scene-title');
+    const caption = document.getElementById('scene-caption');
+    const prompt = document.getElementById('prompt');
+    const sceneLink = document.getElementById('scene-link');
+    const status = document.getElementById('status');
+
+    function showExample() {
+      const example = examples[choice.value];
+      preview.src = example.preview;
+      preview.alt = example.alt;
+      title.textContent = example.title;
+      caption.textContent = example.caption;
+      prompt.value = example.prompt;
+      sceneLink.href = example.scene;
+      status.textContent = '';
+    }
+
+    choice.addEventListener('change', showExample);
+    document.getElementById('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(prompt.value);
+        status.textContent = 'Prompt copied.';
+      } catch {
+        prompt.focus();
+        prompt.select();
+        status.textContent = 'Press Ctrl+C or ⌘C to copy the selected prompt.';
+      }
+    });
+
+    showExample();
+  </script>
+</body>
+</html>
