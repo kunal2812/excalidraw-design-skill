@@ -2,11 +2,20 @@
 
 Turn engineering notes into editable Excalidraw diagrams. Use the skill to create a new diagram or revise an existing one while preserving its technical meaning.
 
-[See live examples](#live-examples) · [Install the skill](#install) · [Build the ZIP](#build-and-report-issues)
+[Try the before-and-after demo](#revise-a-crowded-diagram) · [See live examples](#live-examples) · [Install the skill](#install)
 
-![Architecture diagram of a glossary maintainer starting a snapshot build, a builder writing to the snapshot store, and a reader outside the publishing workspace reading the result](examples/architecture-starter.png)
+## Revise a crowded diagram
 
-[Open the editable architecture file](.agents/skills/excalidraw-design-skill/assets/architecture-starter.excalidraw)
+This synthetic glossary pipeline starts with tight spacing and labels that overlap arrows and boxes. The revision separates the paths and keeps the same components, labels, directions, bindings, and publishing boundary.
+
+| Before | After |
+| --- | --- |
+| [![Crowded glossary architecture with labels overlapping arrows and boxes](examples/architecture-revision/architecture-before.png)](examples/architecture-revision/architecture-before.png) | [![The same glossary architecture with distinct connector routes and readable labels](examples/architecture-revision/architecture-after.png)](examples/architecture-revision/architecture-after.png) |
+| [Editable input](examples/architecture-revision/architecture-before.excalidraw) | [Editable result](examples/architecture-revision/architecture-after.excalidraw) |
+
+[Watch the walkthrough](examples/architecture-revision/demo.mp4) · [Read the walkthrough transcript](examples/architecture-revision/transcript.md)
+
+> Use excalidraw-design-skill to revise architecture-before.excalidraw. Keep every component, label, arrow direction, binding, and workspace boundary. Put Snapshot builder and Snapshot store inside Publishing workspace. Keep Glossary maintainer and Lookup reader outside it. Straighten and separate the connectors and labels so the flow is readable at document width. Save a new editable architecture-after.excalidraw and export a white 2x PNG when a local renderer is available.
 
 ## Live examples
 
@@ -25,9 +34,9 @@ To switch between examples, copy prompts, and open scene files in one view, open
 <details>
 <summary>Architecture · Glossary snapshot build</summary>
 
-> Use `excalidraw-design-skill` to draw an editable architecture diagram. The Glossary maintainer starts a build. The Snapshot builder writes the snapshot to the Snapshot store. The Lookup reader reads the snapshot. Put the maintainer, builder, and store inside the Publishing workspace and the reader outside it.
+> Use `excalidraw-design-skill` to draw an editable architecture diagram. The Glossary maintainer starts a build. The Snapshot builder writes the snapshot to the Snapshot store. The Lookup reader reads the snapshot. Put the builder and store inside the Publishing workspace, and keep the maintainer and reader outside it.
 
-[View the full PNG](examples/architecture-starter.png)
+![Glossary snapshot architecture showing build, write, and read paths across the publishing workspace boundary](examples/architecture-starter.png)
 
 </details>
 
@@ -74,6 +83,12 @@ To switch between examples, copy prompts, and open scene files in one view, open
 3. Start a new agent session and paste one of the example prompts above. Open the generated `.excalidraw` file to check that the labels and connectors are editable.
 
 The skill folder includes the instructions, references, and native starters. Use an available local Excalidraw editor or renderer for optional PNG output.
+
+If GitHub CLI is already installed, Codex users can install from a local checkout with one command. Run it from the target project and replace the example path with the checkout path.
+
+```sh
+gh skill install "/absolute/path/excalidraw-design-skill" excalidraw-design-skill --from-local --allow-hidden-dirs --agent codex --scope project
+```
 
 <details>
 <summary>Install paths and invocation by client</summary>

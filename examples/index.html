@@ -118,7 +118,7 @@
       </div>
       <div>
         <label for="prompt">Prompt</label>
-        <textarea id="prompt" readonly spellcheck="false">Use excalidraw-design-skill to draw an editable architecture diagram for a glossary snapshot build. Inside the Publishing workspace, the Glossary maintainer asks the Snapshot builder to start a build. The builder writes the snapshot to the Snapshot store. Outside the workspace, the Lookup reader reads that snapshot.</textarea>
+        <textarea id="prompt" readonly spellcheck="false">Use excalidraw-design-skill to draw an editable architecture diagram for a glossary snapshot build. The Glossary maintainer starts a build, the Snapshot builder writes the snapshot to the Snapshot store, and the Lookup reader reads it. Put the builder and store inside the Publishing workspace, with the maintainer and reader outside.</textarea>
       </div>
       <div class="actions">
         <a class="scene-link" id="scene-link" href="../.agents/skills/excalidraw-design-skill/assets/architecture-starter.excalidraw" target="_blank" rel="noopener">Open editable scene</a>
@@ -136,7 +136,7 @@
         title: 'Glossary snapshot build',
         caption: 'The publishing workspace builds a read-only glossary snapshot for an external reader.',
         alt: 'The glossary maintainer starts the snapshot build. The builder writes to the snapshot store, which the external lookup reader reads.',
-        prompt: 'Use excalidraw-design-skill to draw an editable architecture diagram for a glossary snapshot build. Inside the Publishing workspace, the Glossary maintainer asks the Snapshot builder to start a build. The builder writes the snapshot to the Snapshot store. Outside the workspace, the Lookup reader reads that snapshot.',
+        prompt: 'Use excalidraw-design-skill to draw an editable architecture diagram for a glossary snapshot build. The Glossary maintainer starts a build, the Snapshot builder writes the snapshot to the Snapshot store, and the Lookup reader reads it. Put the builder and store inside the Publishing workspace, with the maintainer and reader outside.',
         preview: 'architecture-starter.png',
         scene: starters + 'architecture-starter.excalidraw',
       },
